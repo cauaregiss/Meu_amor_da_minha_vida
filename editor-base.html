@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Montar o álbum • Para Carina</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 100% 0,#392f56,transparent 60%),#0b1533;color:#fff7f4;font:16px/1.5 system-ui,sans-serif;min-height:100svh}
+main{width:min(1060px,92%);margin:auto;padding:48px 0}
+h1{font:italic clamp(40px,6vw,68px)/1.1 Georgia,serif;margin:10px 0}
+h2{font:italic 31px Georgia;margin:35px 0 8px}
+p{max-width:720px;color:#d7d8e9}
+b,label{color:#ffbdcc;font-weight:550}
+b{letter-spacing:.23em;font-size:12px}
+#slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:30px 0}
+input,button,textarea{color:inherit;font:inherit;border:1px solid #fff4;border-radius:10px;background:#142142;padding:10px;width:100%}
+textarea{resize:vertical;min-height:100px;color:#fff}
+button{cursor:pointer}
+.escolher{display:grid;aspect-ratio:1;position:relative;overflow:hidden;border-radius:14px;margin-bottom:10px;background:no-repeat center/cover #25325a;align-items:end;padding:0}
+.escolher::before{content:"";position:absolute;inset:0;background-image:var(--foto);background-position:inherit;background-size:inherit;background-repeat:no-repeat;rotate:var(--giro)}
+.escolher span{position:relative;padding:34px 0 13px;background:linear-gradient(transparent,#070d25df);color:white}
+.escolher:hover{border-color:#ffbdcc}
+.remover{font-size:13px;background:none;border:none;color:#ffbdcc}
+#baixar,#ver{width:auto;border-radius:35px;padding:14px 24px;margin:12px 8px 0 0}
+#baixar{background:#ffc4d1;color:#321c32;font-weight:bold}
+#aviso{min-height:24px;color:#ffc4d1}
+details{margin:20px 0}
+summary{cursor:pointer;font-size:19px;color:#ffc4d1}
+details label{display:block;margin-top:20px}
+dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0d1939}
+iframe{width:100%;height:calc(100% - 46px);display:block;border:0}
+#voltar{border-radius:0;color:white;height:46px}
+@media(max-width:760px){#slots{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:25px 0}}
+</style>
+<main>
+  <b>CAUÃ ♡ CARINA</b>
+  <h1>Monte o álbum de vocês</h1>
+  <p>As doze fotos já estão aqui. Você pode trocar cada uma e editar os textos. As iniciais das legendas formam EU TE AMO MUITO. As quatro primeiras imagens formam os pares do jogo. A foto 12 vira o quebra-cabeça.</p>
+  <div id="slots"></div>
+  <details><summary>Personalizar a carta, os bilhetes e o segredo</summary><div id="campos"></div></details>
+  <p>O editor já contém as suas fotos. As alterações feitas aqui são temporárias. Baixe o presente antes de sair. A cópia inclui as fotos e os textos, sem os controles de edição.</p>
+  <button id="ver">Ver prévia</button><button id="baixar">Baixar presente em HTML</button>
+  <div id="aviso" role="status"></div>
+</main>
+<dialog><button id="voltar">Voltar à edição</button><iframe title="Prévia do presente" allow="fullscreen"></iframe></dialog>
+<script>
+const dados = /*DADOS*/null;
+const modelo = /*MODELO*/null;
+const $ = s => document.querySelector(s);
+const arte = modelo.match(/const arte = "(data:image[^"]+)"/)[1];
+const informar = texto => $('#aviso').textContent = texto;
+let processando = 0;
+async function carregar(arquivo) {
+  const img = new Image();
+  const url = URL.createObjectURL(arquivo);
+  try {
+    img.src = url;
+    await img.decode();
+    const escala = Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1,Math.round(img.naturalWidth*escala));
+    canvas.height = Math.max(1,Math.round(img.naturalHeight*escala));
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle='#fff8ef';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    return canvas.toDataURL('image/jpeg',.91);
+  } finally { URL.revokeObjectURL(url); }
+}
+dados.fotos.forEach((_,i) => {
+  const original = [dados.fotos[i],dados.giros[i],dados.alturas[i],dados.inteiras[i]];
+  const slot = document.createElement('div');
+  slot.innerHTML = '<input type="file" accept="image/png,image/jpeg,image/webp" hidden><button class="escolher"><span></span></button><input type="text" maxlength="55"><button class="remover">Restaurar original</button>';
+  const [arquivo,escolher,legenda,remover] = slot.children;
+  function atualizar(){
+    const foto = dados.fotos[i];
+    escolher.style.backgroundImage = 'url("'+(foto||arte)+'")';
+    escolher.style.backgroundSize = dados.inteiras[i] ? 'contain' : 'cover';
+    escolher.style.backgroundPosition = foto ? 'center' : (i%3*50)+'% '+Math.floor(i/3)*100+'%';
+    escolher.firstChild.textContent = (foto ? 'Trocar foto ' : '+ Foto ')+(i+1);
+    escolher.style.backgroundPosition = '50% ' + dados.alturas[i] + '%';
+    escolher.style.setProperty('--giro',dados.giros[i]+'deg');
+    escolher.style.setProperty('--foto',escolher.style.backgroundImage);
+    escolher.style.backgroundImage='none';
+    remover.hidden = foto === original[0];
+  }
+  legenda.setAttribute('aria-label','Legenda '+(i+1));
+  legenda.value = dados.legendas[i];
+  legenda.oninput = () => dados.legendas[i] = legenda.value;
+  escolher.onclick = () => arquivo.click();
+  remover.onclick = () => {[dados.fotos[i],dados.giros[i],dados.alturas[i],dados.inteiras[i]]=original;atualizar();};
+  arquivo.onchange = async () => {
+    if(!arquivo.files[0])return;
+    processando++;
+    escolher.disabled = remover.disabled = true;
+    informar('Preparando foto…');
+    try {
+      dados.fotos[i] = await carregar(arquivo.files[0]);
+      dados.giros[i]=0; dados.alturas[i]=50; dados.inteiras[i]=false;
+      atualizar();
+      informar('Foto '+(i+1)+' adicionada.');
+    } catch { informar('Não consegui abrir essa foto. Tente JPG, PNG ou WebP.'); }
+    finally {processando--; arquivo.value=''; escolher.disabled = remover.disabled = false;}
+  };
+  atualizar();
+  $('#slots').append(slot);
+});
+function campo(nome,obj,chave) {
+  const label=document.createElement('label');
+  label.textContent=nome;
+  const texto=document.createElement('textarea');
+  texto.value=obj[chave];
+  texto.oninput=()=>obj[chave]=texto.value;
+  label.append(texto);
+  $('#campos').append(label);
+}
+campo("Verso da capa",dados,'verso');
+dados.carta.forEach((_,i)=>campo("Carta · parágrafo "+(i+1),dados.carta,i));
+dados.bilhetes.forEach((_,i)=>campo("Bilhete da foto "+(i+1),dados.bilhetes,i));
+campo("Declaração",dados,"final");
+campo("Pedido",dados,"pedido");
+campo("Bilhete secreto",dados,"segredo");
+function montar(){
+  return modelo.replace('__DADOS_DO_ALBUM__',()=>JSON.stringify(dados).replaceAll('<','\\u003c'));
+}
+$('#ver').onclick=()=>{
+  if(processando)return informar('Espere a foto terminar de carregar.');
+  $('iframe').srcdoc=montar();
+  $('dialog').showModal();
+};
+$('#voltar').onclick=()=>$('dialog').close();
+$('dialog').onclose=()=>$('iframe').removeAttribute('srcdoc');
+$('#baixar').onclick=()=>{
+  if(processando)return informar('Espere a foto terminar de carregar.');
+  const url=URL.createObjectURL(new Blob([montar()],{type:'text/html;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='Para-Carina.html';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  informar('Confira Para-Carina.html nos downloads do navegador.');
+};
+</script>
+</html>
