@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101e44">
+  <title>Uma carta de amor</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffc4d1' d='M16 29C-14 9 8-4 16 8C24-4 46 9 16 29'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="historia.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <svg class="icones" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="coracao" viewBox="0 0 24 24"><path d="M12 21C9 18 2 13 2 7.8 2 2.4 9 .8 12 6 15 .8 22 2.4 22 7.8 22 13 15 18 12 21Z"/></symbol>
+    <symbol id="seta" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="brilho" viewBox="0 0 32 32"><path d="M16 0C18 13 19 14 32 16 19 18 18 19 16 32 14 19 13 18 0 16 13 14 14 13 16 0" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="carta" viewBox="0 0 24 24"><rect x="1.5" y="4" width="21" height="16" rx="3"/><path d="m2.5 6 9.5 7 9.5-7"/></symbol>
+  </svg>
+  <div class="paisagem" aria-hidden="true"></div>
+  <div id="ceu" aria-hidden="true"></div>
+  <audio id="trilha" src="assets/luar.mp3" preload="none" loop></audio>
+  <header>
+    <button id="iniciais" aria-label="Voltar à capa">
+      <span></span><svg><use href="#coracao"/></svg><span></span>
+    </button>
+    <div class="controles">
+      <button id="musica" class="vidro" aria-pressed="false">
+        <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span id="rotulo">Tocar música</span>
+      </button>
+      <button class="vidro circulo" id="tela" aria-label="Tela cheia" title="Tela cheia" hidden>
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="capa" aria-labelledby="nome">
+      <div class="chamada">Para o amor da minha vida</div>
+      <h1 id="nome" tabindex="-1">
+        <span></span>
+        <svg class="rabisco" aria-hidden="true" viewBox="0 0 115 110">
+          <path d="M32 95C21 72 1 17 24 16 35 15 41 34 41 47 54 16 84-8 95 6 108 24 70 64 31 95 49 76 82 56 99 57" />
+        </svg>
+      </h1>
+      <p id="verso"></p>
+      <button class="principal proxima"><svg><use href="#carta"/></svg>Abrir a carta<svg class="seta"><use href="#seta"/></svg></button>
+    </section>
+
+    <section id="mensagem" aria-labelledby="saudacao" hidden>
+      <h2 id="saudacao" tabindex="-1">Meu amor,</h2>
+      <div id="paragrafos"></div>
+      <div class="assinatura">Com amor, <span class="autor"></span> <svg><use href="#coracao"/></svg></div>
+      <button class="principal proxima"><svg><use href="#brilho"/></svg>Ver nosso álbum<svg class="seta"><use href="#seta"/></svg></button>
+    </section>
+
+    <section id="constelacao" aria-labelledby="titulo-ceu" hidden>
+      <div class="chamada">Uma estrela por lembrança</div>
+      <h2 id="titulo-ceu" tabindex="-1">Nosso álbum</h2>
+      <p class="dica">Toque nas 12 estrelas pra descobrir um segredo.</p>
+      <div id="estrelas">
+        <svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg>
+      </div>
+      <div class="polaroide">
+        <button id="ampliar" aria-label="Ampliar foto"><span class="imagem"></span></button>
+        <div id="legenda"></div>
+        <div class="folhear">
+          <button id="anterior-foto" aria-label="Foto anterior">‹</button>
+          <span id="contador-foto"></span>
+          <button id="proxima-foto" aria-label="Próxima foto">›</button>
+        </div>
+      </div>
+      <p id="bilhete" aria-live="polite"></p>
+      <div class="acoes-album">
+      <button id="mensagem-oculta" class="principal" hidden><svg><use href="#brilho"/></svg>Ler o segredo</button>
+      <button class="principal proxima">Vamos jogar?<svg class="seta"><use href="#seta"/></svg></button>
+    </div></section>
+
+    <section id="memoria" class="jogo" aria-labelledby="titulo-memoria" hidden>
+      <div class="chamada">Jogo 1 de 2</div>
+      <h2 id="titulo-memoria" tabindex="-1">Feitos um pro outro</h2>
+      <p>Vire duas cartas de cada vez e encontre os quatro pares.</p>
+      <div class="tabuleiro" id="pares"></div>
+      <div class="placar">
+        <p id="pontos" role="status"></p>
+        <button class="link" id="embaralhar">Recomeçar</button>
+      </div>
+      <button class="principal proxima">Próximo jogo<svg class="seta"><use href="#seta"/></svg></button>
+    </section>
+
+    <section id="quebra" class="jogo" aria-labelledby="titulo-quebra" hidden>
+      <div class="chamada">Jogo 2 de 2</div>
+      <h2 id="titulo-quebra" tabindex="-1">Junta a gente?</h2>
+      <p>Escolha duas peças pra trocar de lugar e remontar a foto.</p>
+      <div class="tabuleiro" id="pecas"></div>
+      <div class="placar">
+        <p id="montagem" role="status"></p>
+        <button class="link" id="dica" aria-pressed="false">Mostrar números</button>
+      </div>
+      <button class="principal proxima">Uma última coisa<svg class="seta"><use href="#seta"/></svg></button>
+    </section>
+
+    <section id="fim" aria-labelledby="declaracao" hidden>
+      <div class="chamada">Hoje e sempre</div>
+      <h2 id="declaracao" tabindex="-1">Eu te amo.</h2>
+      <p id="dedicatoria"></p>
+      <div class="assinatura">Seu <span class="autor"></span> <svg><use href="#coracao"/></svg></div>
+      <button class="principal" id="pedido"><svg><use href="#brilho"/></svg>Fazer um pedido</button>
+      <p id="recado" role="status"></p>
+      <div class="presente">
+        <button id="abrir-segredo">
+          <span class="imagem" aria-hidden="true"></span>
+          <span id="premio"></span>
+        </button>
+        <p id="condicao"></p>
+      </div>
+    </section>
+    <noscript>Ative o JavaScript para abrir a carta.</noscript>
+  </main>
+  <dialog id="janela" aria-label="Lembrança">
+    <button id="fechar" aria-label="Fechar">×</button>
+    <div id="foto-inteira" class="imagem"></div>
+    <div id="mosaico" hidden>
+      <p>Junte a primeira letra de cada legenda.</p>
+      <div id="miniaturas"></div>
+      <strong id="iniciais-fotos"></strong>
+      <p>Doze jeitos de dizer a mesma coisa. ♡</p>
+    </div>
+    <article hidden>
+      <h2>Meu amor,</h2>
+      <p id="segredo"></p>
+      <div class="assinatura">Do seu <span class="autor"></span> ♡</div>
+    </article>
+  </dialog>
+  <footer>
+    <nav aria-label="Capítulos">
+      <span id="atual">01</span>
+      <div id="barras"></div>
+      <span>06</span>
+    </nav>
+    <div class="controles">
+      <button class="vidro circulo" id="voltar" aria-label="Anterior"><svg><use href="#seta"/></svg></button>
+      <button class="vidro circulo" id="avancar" aria-label="Próximo"><svg><use href="#seta"/></svg></button>
+    </div>
+  </footer>
+</body>
+</html>
