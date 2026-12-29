@@ -1,0 +1,304 @@
+@font-face{font-family:Cormorant;src:url(assets/titulo.ttf);font-style:italic;font-display:swap}
+@font-face{font-family:DM;src:url(assets/texto.ttf);font-display:swap}
+@font-face{font-family:Caveat;src:url(assets/manuscrita.ttf);font-display:swap}
+
+:root{
+  --rosa:#ffc4d1;
+  --creme:#fff9f3;
+  --margem:5.3vw;
+  --titulo:italic 400 clamp(68px,7vw,120px)/1 Cormorant,Georgia,serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:#0d1b40;color:var(--creme)}
+body{
+  margin:0;min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;
+  font:16px/1.5 DM,Arial,sans-serif;
+  isolation:isolate;
+}
+button{appearance:none;background:none;color:inherit;font:inherit;border:0;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;transition:background .3s,transform .3s}
+button:focus-visible{outline:2px solid white;outline-offset:5px}
+button:active{transform:scale(.96)}
+svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.icones{position:absolute;width:0;height:0}
+.paisagem,#ceu,.paisagem::after{position:fixed;inset:0;pointer-events:none}
+.paisagem{
+  z-index:-3;
+  background:#0b1736 url(assets/anoitecer.png) 57% center/cover no-repeat;
+}
+.paisagem::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(6,14,43,.47),rgba(7,16,45,.16) 47%,transparent 72%),
+    linear-gradient(0deg,rgba(5,12,33,.62),transparent 19%);
+}
+.paisagem::after{content:"";background:linear-gradient(90deg,#07112ed9 8%,#08122c9c 48%,#0c103110 85%);opacity:0;transition:opacity .7s}
+.lendo .paisagem::after{opacity:1}
+#ceu{z-index:-1;overflow:hidden}
+#ceu i{position:absolute;display:block;border-radius:100%;background:#fff6df;box-shadow:0 0 6px #ffecce;animation:piscar 4s ease-in-out infinite alternate}
+#ceu .petala{width:10px;height:6px;top:-20px;border-radius:85% 0 85% 0;background:linear-gradient(150deg,#fff7f2,#f886ae);box-shadow:none;animation:cair 18s linear infinite}
+@keyframes piscar{0%{opacity:.08}100%{opacity:.96}}
+@keyframes cair{
+  0%{transform:translate(0,0) rotate(0);opacity:0}
+  14%,78%{opacity:.76}
+  50%{transform:translate(-16vw,54vh) rotate(230deg) rotateX(70deg)}
+  100%{transform:translate(-41vw,108vh) rotate(490deg);opacity:0}
+}
+
+/* Controles ao redor da cena */
+header,footer{display:flex;justify-content:space-between;align-items:center;margin:0 var(--margem);padding:clamp(22px,4.6vh,58px) 0}
+#iniciais{font:italic 400 37px/1 Cormorant,Georgia,serif;gap:8px;min-height:44px}
+#iniciais svg{width:17px;height:17px;color:var(--rosa);fill:currentColor;stroke:none;transform:translateY(2px)}
+.controles{display:flex;gap:12px}
+.vidro{border:1px solid #fff7f35c;background:#0b183845;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.circulo{height:46px;width:46px;border-radius:50%}
+#tela svg{width:19px}
+#musica{border-radius:28px;font-size:14px;gap:12px;padding:0 21px;min-height:46px}
+.ondas{height:20px;display:flex;gap:2.7px;align-items:center}
+.ondas i{height:6px;width:2px;border-radius:4px;background:var(--rosa);animation:onda .68s infinite alternate paused}
+.ondas i:nth-child(2){height:13px;animation-delay:-.6s}
+.ondas i:nth-child(3){height:18px;animation-delay:-.3s}
+.ondas i:nth-child(4){height:10px;animation-delay:-.5s}
+#musica[aria-pressed=true] i{animation-play-state:running}
+@keyframes onda{from{transform:scaleY(.45)}to{transform:scaleY(1.25)}}
+footer .circulo{width:50px;height:50px}
+#voltar svg{transform:rotate(180deg)}
+nav,#barras{display:flex;align-items:center}
+nav{gap:15px;color:#dddde9;font-size:14px;font-variant-numeric:tabular-nums;letter-spacing:.05em}
+#atual{color:white}
+#barras{gap:5px}
+#barras button{width:31px;height:44px}
+#barras button::after{content:"";height:3px;width:100%;background:#ffffff57;border-radius:4px;transition:background .3s}
+#barras button[aria-current=true]::after{background:var(--rosa);box-shadow:0 0 9px #ffc4d15c}
+
+/* Cada seção é um capítulo da carta. */
+main{margin:auto 0;padding:18px 0 28px 10vw}
+section{width:min(46vw,690px);animation:entrar .76s ease both}
+@keyframes entrar{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+.chamada{display:flex;align-items:center;gap:17px;text-transform:uppercase;color:var(--rosa);font-size:clamp(11px,.93vw,16px);letter-spacing:.265em;font-weight:600}
+.chamada::before{content:"";height:1px;width:47px;background:var(--rosa)}
+h1,h2{font:var(--titulo);letter-spacing:-.045em;margin:15px 0;outline:none}
+h1{display:flex;align-items:center;font-size:clamp(96px,11.75vw,215px);margin:12px 0 19px -.045em;line-height:1.02}
+.rabisco{width:.60em;height:.59em;margin:.21em 0 0 .13em;color:var(--rosa);stroke-width:4;transform:rotate(6deg);stroke-dasharray:370;animation:desenhar 1.6s .36s both}
+@keyframes desenhar{from{stroke-dashoffset:370}to{stroke-dashoffset:0}}
+p{margin:0}
+#verso{font:italic 400 clamp(22px,2.1vw,37px)/1.35 Cormorant,Georgia,serif;letter-spacing:-.015em;text-shadow:0 2px 10px #0a1734}
+.principal{display:inline-flex;border-radius:40px;background:var(--rosa);color:#301d31;min-height:57px;padding:0 27px;gap:13px;font-size:16px;font-weight:600;letter-spacing:.005em;box-shadow:0 7px 32px #f798bb2b;margin-top:32px}
+#capa .principal{margin-top:clamp(34px,5.5vh,65px)}
+.seta{margin-left:10px;transition:transform .3s}
+@media(hover:hover){
+  .principal:hover{background:#ffdae1;transform:translateY(-2px)}
+  .principal:hover .seta{transform:translateX(4px)}
+  .vidro:hover{background:#ffffff30}
+  #barras button:hover::after{background:white}
+}
+#mensagem{max-width:585px}
+#mensagem h2{font-size:clamp(56px,5vw,80px);margin:0 0 22px}
+#paragrafos p,#bilhete,#dedicatoria{font-size:clamp(17px,1.25vw,22px);line-height:1.65;text-wrap:pretty}
+#paragrafos p+p{margin-top:.9em}
+.assinatura{display:flex;align-items:center;gap:.22em;color:var(--rosa);font:400 35px/1.1 Caveat,cursive;margin-top:22px}
+.assinatura svg{width:22px;transform:rotate(-14deg)}
+#estrelas{position:relative;width:min(440px,100%);height:126px;margin:24px 0}
+#estrelas>svg{width:100%;height:100%;stroke:#ffe8c188;stroke-width:1;stroke-dasharray:4 6}
+.estrela{position:absolute;width:48px;height:48px;margin:-24px;color:#fff6d2}
+.estrela svg{width:30px;height:30px;filter:drop-shadow(0 0 9px #ffd586);animation:pulsar 2s infinite alternate ease-in-out}
+.estrela::after{content:"";position:absolute;inset:1px;border-radius:50%;border:1px solid transparent}
+.estrela.lida{color:var(--rosa)}
+.estrela[aria-pressed=true]::after,.estrela:hover::after{border-color:var(--rosa)}
+@keyframes pulsar{to{transform:scale(.78);opacity:.8}}
+#bilhete{min-height:5em;max-width:475px}
+#dedicatoria{max-width:430px}
+#recado{margin-top:16px;color:var(--rosa)}
+figure{position:absolute;left:115%;top:0;width:min(27vw,350px);margin:0;padding:12px;background:#fffbf0;transform:rotate(5deg);box-shadow:0 8px 40px #0005}
+figure img{width:100%;aspect-ratio:1;object-fit:cover}
+figcaption{text-align:center;font:26px Caveat,cursive;color:#442d39}
+
+/* No celular a paisagem fica abaixo do título. */
+@media(max-aspect-ratio: 6/5){
+  .paisagem{background-size:auto 81%;background-position:84% bottom}
+  .paisagem::before{background:linear-gradient(0deg,#0a1229ab,transparent 15%),linear-gradient(#0b1736 3%,#0b193b94 31%,transparent 60%)}
+  main{padding:4vh 6vw 0;margin:0 0 auto;text-align:center}
+  .lendo main{margin:auto 0;padding:20px 7vw}
+  .lendo .paisagem::after{background:#071432bc}
+  section{width:100%;margin:auto}
+  .chamada,h1,.assinatura{justify-content:center}
+  .chamada::before,.chamada::after{content:"";width:25px;height:1px;background:var(--rosa)}
+  h1{font-size:min(21vw,16vh);margin:11px auto}
+  #verso{font-size:clamp(21px,4.8vw,31px)}
+  #capa .principal{margin-top:3vh}
+  #paragrafos{text-align:left}
+  #estrelas,#dedicatoria,#bilhete{margin-inline:auto}
+  figure{position:relative;left:auto;width:min(62vw,285px);margin:30px auto 0}
+}
+@media(max-width:600px){
+  header,footer{padding:20px 0}
+  #iniciais{font-size:29px;gap:6px}
+  #iniciais svg{width:14px}
+  .controles{gap:9px}
+  #musica{min-height:42px;padding:0 15px;font-size:13px;gap:9px}
+  .circulo,footer .circulo{width:43px;height:43px}
+  .chamada{font-size:10px;gap:11px;letter-spacing:.19em}
+  #barras{gap:4px}
+  #barras button{width:23px}
+  nav{gap:10px;font-size:13px}
+  .principal{min-height:51px;padding:0 21px;font-size:15px}
+  #paragrafos p{font-size:16px;line-height:1.55}
+  .assinatura{font-size:30px}
+  h2{font-size:clamp(49px,15vw,68px)}
+  .paisagem{background-size:auto 70%}
+  .paisagem::before{background-image:linear-gradient(0deg,#0a1229bc,transparent 15%),linear-gradient(#0b1736 31%,#0b193bbd 40%,transparent 60%)}
+}
+@media(max-height:580px) and (orientation:landscape){
+  header,footer{padding:10px 0}
+  main{padding:8px 0 10px 7vw}
+  h1{font-size:min(12vw,22vh);margin:5px 0}
+  #capa .principal{margin-top:15px}
+  .principal{min-height:44px}
+  .chamada{font-size:9px}
+  section{width:57vw}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::after{animation:none!important;transition:none!important}
+  #ceu{display:none}
+}
+
+/* Álbum e bilhete escondido */
+#constelacao,#fim{position:relative}
+#constelacao h2{font-size:clamp(54px,6.2vw,102px)}
+.dica{opacity:.85}
+.imagem{display:block;aspect-ratio:1;width:100%;background-repeat:no-repeat}
+.polaroide,.presente{
+  position:absolute;left:120%;top:50%;width:min(27vw,385px);
+  transform:translateY(-50%) rotate(4deg);
+  border-radius:4px;background:#fffbf2;color:#402336;
+  box-shadow:0 23px 60px #05071f75,0 0 0 1px #eedde1;
+  text-align:center;padding:14px;
+}
+.polaroide::before,.presente::before{
+  content:"";position:absolute;top:-13px;left:32%;width:36%;height:30px;
+  background:#ffdfd9ba;transform:rotate(-7deg);pointer-events:none
+}
+#ampliar,#abrir-segredo{display:block;width:100%}
+#ampliar{cursor:zoom-in}
+#legenda,#premio{display:block;font:clamp(23px,2.1vw,32px)/1.15 Caveat,cursive;margin-top:12px;overflow-wrap:anywhere}
+#condicao{margin:10px 0 5px;font-size:14px}
+.folhear{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;letter-spacing:2px;margin-bottom:-10px}
+.folhear button{width:42px;height:42px;font-size:26px}
+.polaroide button:focus-visible,.presente button:focus-visible{outline-color:#b42859}
+dialog{position:fixed;width:min(88vw,76vh,600px);padding:0;border:0;background:#fff8ee;color:#342036;box-shadow:0 28px 95px #0203139e;border-radius:8px}
+dialog[open]{animation:entrar .4s ease both}
+dialog::backdrop{background:#020817cc;backdrop-filter:blur(9px)}
+#fechar{position:absolute;right:10px;top:10px;z-index:1;background:#101733bf;border-radius:50%;width:40px;height:40px;font-size:26px;color:white}
+dialog article{padding:clamp(28px,6vw,60px);font:clamp(17px,2.2vw,21px)/1.7 DM,Arial,sans-serif;overflow-wrap:anywhere}
+dialog h2{font-size:clamp(45px,5vw,72px);margin:0 0 20px}
+dialog .assinatura{color:#9d405a}
+#foto-inteira{background-color:#11162a}
+#bilhete,#paragrafos p,#dedicatoria{overflow-wrap:anywhere}
+#barras button{width:24px}
+#fim{min-height:345px}
+#recado{max-width:440px}
+
+/* Minijogos */
+.jogo{max-width:600px}
+.jogo h2{font-size:clamp(44px,5.1vw,85px)}
+.tabuleiro,.placar{width:min(100%,470px);display:grid;gap:10px;margin:22px 0 10px}
+.tabuleiro button{aspect-ratio:1;position:relative;width:100%;border-radius:10px;overflow:hidden;box-shadow:0 3px 10px #0207194a}
+.tabuleiro button:disabled{opacity:1;cursor:default}
+#pares{grid-template-columns:repeat(4,1fr)}
+#pares .costas,#pares .imagem{position:absolute;inset:0;display:grid;place-items:center;transition:transform .34s;backface-visibility:hidden}
+.costas{border:1px solid #ffccdc91;border-radius:inherit;color:var(--rosa);background:linear-gradient(130deg,#3b3b68,#1b2144)}
+.costas::before{content:"";position:absolute;inset:6px;border:1px solid #ffdce538;border-radius:6px}
+.costas svg{width:30%;height:auto;aspect-ratio:1;filter:drop-shadow(0 0 7px #ffafda66)}
+#pares .imagem{transform:rotateY(180deg);font: bold 15px Georgia;color:white;text-shadow:0 1px 3px #000,0 1px 6px #000;padding:7px;place-items:end start}
+#pares .virada .imagem{transform:rotateY(0)}
+#pares .virada .costas{transform:rotateY(-180deg)}
+#pares button:disabled{outline:2px solid #ffc4d1;outline-offset:-2px}
+.placar{display:flex;align-items:center;justify-content:space-between;margin:0;color:var(--rosa);font-size:15px}
+.link{color:white;text-decoration:underline;text-underline-offset:4px;font-size:14px;min-height:42px}
+#pecas{width:min(100%,39vh,355px);grid-template-columns:repeat(3,1fr);gap:4px}
+#quebra .placar{width:min(100%,max(288px,39vh),355px)}
+#pecas .imagem{position:absolute;width:300%;max-width:none;pointer-events:none}
+#pecas button{border-radius:3px}
+#pecas button[aria-pressed=true]{z-index:1;outline:3px solid var(--rosa);transform:scale(.95)}
+#pecas small{display:none;position:absolute;bottom:6px;right:6px;border-radius:50%;width:24px;height:24px;background:#0d132acc;color:white;place-items:center}
+#pecas.numerado:not(.resolvido) small{display:grid}
+#pecas.resolvido{gap:0}
+#pecas.resolvido button{border-radius:0;box-shadow:none}
+.jogo .principal{margin-top:14px}
+@media(min-aspect-ratio: 6/5) and (min-width:1750px){
+ .polaroide,.presente{left:52vw}
+}
+@media(max-aspect-ratio:6/5){
+  .polaroide,.presente{position:relative;left:auto;top:auto;transform:rotate(2deg);margin:18px auto 24px;width:min(55vw,29vh,315px);padding:9px}
+  .presente{width:min(67vw,265px);margin-top:32px}
+  #constelacao h2{margin:9px auto}
+  #constelacao .principal{margin-top:12px}
+  #estrelas{height:64px;margin:12px auto 22px;width:min(90%,340px)}
+  #legenda{font-size:22px;margin-top:7px}
+  #bilhete{font-size:16px;line-height:1.45;min-height:4.4em}
+  .tabuleiro,.placar,#recado{margin-inline:auto}
+  .jogo h2{font-size:clamp(40px,10vw,63px)}
+  #pecas{width:min(100%,355px,42vh)}
+  .dica{font-size:14px}
+  .jogo p{font-size:15px}
+  .placar{gap:3px}
+}
+@media(max-width:600px){
+  #barras button{width:16px}
+  .tabuleiro{gap:7px}
+  .placar p,.link{font-size:13px}
+  .chamada{letter-spacing:.13em}
+}
+@media(max-width:365px){
+  #barras button{width:12px}
+  nav{gap:6px}
+  .chamada::before,.chamada::after{width:12px}
+}
+@media(max-height:580px) and (orientation:landscape){
+  .polaroide,.presente{left:104%;width:29vw}
+  .presente{top:46%}
+  #estrelas{height:72px;margin:10px auto}
+}
+
+/* Doze lembranças e a mensagem escondida */
+#estrelas{height:136px;margin:18px 0;width:min(100%,445px)}
+#estrelas .estrela svg{width:26px;height:26px}
+#estrelas .estrela.lida svg{animation:none;filter:drop-shadow(0 0 8px #ff95ac)}
+#estrelas .estrela[aria-pressed=true] svg{width:32px;height:32px}
+#segredo{white-space:pre-line}
+#ampliar .imagem{background-color:#1b213e}
+.acoes-album{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.acoes-album .principal{margin:0;padding-inline:22px;font-size:15px}
+#mensagem-oculta{color:#fff0f5;border:1px solid var(--rosa);background:#311d39aa}
+#mensagem-oculta svg{color:var(--rosa)}
+#mensagem-oculta:hover{background:#65375b}
+#mosaico{padding:42px 7% 26px;text-align:center;background:#fff7ef}
+#mosaico p{font-size:15px;margin-block:8px}
+#miniaturas{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:17px auto;max-width:min(480px,56vh)}
+#miniaturas>div{position:relative;overflow:hidden;animation:entrar .45s ease both;border-radius:5px}
+#miniaturas b{position:absolute;inset:auto 0 0;color:white;background:linear-gradient(transparent,#21091eaa);font:italic 26px Cormorant,serif;padding:10px 0 1px}
+#iniciais-fotos{display:block;color:#932d53;font:clamp(32px,5vw,53px)/1.14 Caveat,cursive;animation:entrar .65s 1.2s both}
+#constelacao #bilhete{min-height:5em}
+#legenda{font-size:clamp(21px,2vw,30px)}
+@media(max-aspect-ratio:6/5){
+  #estrelas{height:110px;width:min(100%,350px);margin:10px auto 20px}
+  #estrelas .estrela{width:42px;height:42px;margin:-21px}
+  #estrelas .estrela svg{width:23px;height:23px}
+  #constelacao .polaroide{width:min(60vw,27vh,300px)}
+  .acoes-album{justify-content:center;margin-top:12px}
+  .acoes-album .principal{margin-top:0;font-size:14px;padding-inline:16px}
+  #constelacao .dica{font-size:13px}
+  #constelacao #bilhete{min-height:4.5em}
+  #legenda{font-size:22px}
+}
+@media(max-width:375px){
+  #estrelas .estrela{width:38px;height:38px;margin:-19px}
+}
+#miniaturas b{position:static;display:block;color:#87294a;background:none;font-size:21px;line-height:1.1;padding:2px 0}
+#miniaturas .imagem{background-color:#201b31;border-radius:4px}
+#miniaturas{max-width:min(430px,49vh)}
+@media(max-width:600px){
+  #mosaico{padding:45px 5% 20px}
+  #mosaico p{font-size:14px}
+  #miniaturas{gap:5px}
+}
